@@ -504,9 +504,9 @@ public class MainActivity extends Activity {
                     + "<p>" + escape(t.replace("\n", "<br/>")) + "</p></body></html>";
             edContent.setInputType(android.text.InputType.TYPE_NULL);
             edContent.setText(android.text.Html.fromHtml(html));
-            edContent.setMovementMethod(android.text.ScrollBarStyle.insideOverlay != 0
-                    ? new android.text.method.ScrollingMovementMethod() : null);
-            edContent.setEnabled(false);
+                        edContent.setMovementMethod(new android.text.method.ScrollingMovementMethod());
+
+edContent.setEnabled(false);
         } else {
             edContent.setEnabled(true);
             edContent.setInputType(android.text.InputType.TYPE_CLASS_TEXT

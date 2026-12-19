@@ -1,5 +1,11 @@
 package com.novelreader.app;
 
+import java.util.regex.Pattern;
+import java.util.regex.Matcher;
+// 如果还用了 List/ArrayList 等也加上：
+import java.util.List;
+import java.util.ArrayList;
+
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
