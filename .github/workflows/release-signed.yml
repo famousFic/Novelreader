@@ -1,0 +1,40 @@
+name: Build Signed Release APK
+
+# 可选：要上架或长期分发时用这个（需要先在仓库 Settings→Secrets 配好 4 个密钥）
+on:
+  workflow_dispatch:
+  push:
+    tags: ['r*.*.*']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: 解码签名密钥
+        run: |
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > app/novelreader.jks
+      - name: 编译 + 签名
+        run: ./gradlew assembleRelease --no-daemon
+        env:
+          KEYSTORE_FILE: novelreader.jks
+          KEYSTORE_PASS: ${{ secrets.KEYSTORE_PASS }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.KEY_PASS }}
+      - name: 发布签名版
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: 小说阅读器（签名版）${{ github.ref_name }}
+          files: app/build/outputs/apk/release/app-release.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
